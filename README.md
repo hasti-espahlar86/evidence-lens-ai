@@ -1,5 +1,21 @@
 # EvidenceLens AI
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB)
+![Tests](https://img.shields.io/badge/tests-16%20passing-228B22)
+![Languages](https://img.shields.io/badge/languages-FA%20%7C%20EN-7253A3)
+
+**Interactive browser demo:** [Open the audit demo](https://hasti-espahlar86.github.io/evidence-lens-ai/demo.html) (limited structured-text mode). The full Python application supports document ingestion, semantic retrieval, and audit.
+
+> **Portfolio case study:** Reduce the time spent manually comparing payment and contract documents. Evidence-first checks expose discrepancies for a human reviewer; no documents are modified or approved automatically.
+
+| Capability | Method |
+|---|---|
+| Document question answering | TF-IDF + learned LSA, source citations |
+| Invoice and contract checks | Bilingual structured extraction and exact Decimal arithmetic |
+| Duplicate detection | Exact identifiers and cross-document rules |
+| Safe fallback | Abstention, explicit missing evidence |
+
+
 **Local evidence-first document intelligence / English + Persian.**
 
 AI-assisted portfolio project for Hasti Espahlar. Upload a PDF, Markdown or text document, ask a question, and inspect verbatim source passages with precise document/page/chunk citations. The default engine runs offline on an ordinary CPU, using a local learned latent semantic representation rather than a paid API or hallucination-prone text generation. It deliberately abstains when no sufficiently relevant evidence is found. The UI displays ranking signals, not fabricated confidence probabilities.
@@ -64,3 +80,19 @@ The included reproducible smoke benchmark uses six synthetic documents (24 passa
 ## Credits
 
 Built through AI-assisted implementation and verification as a learning/portfolio project. No proprietary project code or client data included. Dependencies retain their original licenses. Dataset is authored synthetic text for this demonstration.
+
+
+## Contract & invoice audit
+
+The dashboard's **Contract & invoice audit** section turns the workspace into a read-only evidence ledger. **Load audit demo** loads four fabricated business documents; **Run audit** works on your uploaded files. The API endpoint is `POST /api/audit` with the active workspace token.
+
+- Extracts explicit labelled invoice and contract IDs, seller/buyer, issue/due date, total, contract value and subtotal. Handles Persian/Arabic digits, thousands separators, English/Persian labels and IRR/IRT/USD/EUR/GBP currencies.
+- Preserves exact source quotations, page and chunk identifiers for every extracted field and flag.
+- Flags duplicate invoice IDs, differing comparable attributes on documents sharing an explicit ID, and multiple conflicting values within a document. Flags are review signals, not proof of fraud or wrongdoing. Documents without common IDs are not assumed related.
+- Checks explicit quantity × unit-price versus stated line total using Python Decimal, never binary floats. Does not invent missing amounts, assign a currency, calculate tax, convert currencies, reconcile implicit subtotals, infer legal meaning or process OCR.
+- The parser is deliberately conservative, supports one labelled field per line and explicit line formats (see `audit-demo.json`), and can miss unstructured or split PDF fields. Dates are presented as labelled strings, not interpreted across calendars. Different recorded party strings can represent aliases and require human review.
+- The search AI remains local corpus-trained LSA + lexical retrieval. Structured financial auditing uses deterministic labelled-field extraction and exact arithmetic, not LLM guesses.
+
+Synthetic scenario: contract CT-204 and invoice INV-804 agree on the contract value; a second invoice with the same ID has a conflicting amount and an inconsistent line calculation. A separate Persian invoice has correct arithmetic. Verified API result: **4 documents, 29 labelled facts, 5 line checks, 4 review flags**. This is a designed synthetic demo, not a financial accuracy benchmark or production audit. Six additional tests cover explicit decimals, missing values, ambiguity, Persian conflicts, unrelated IDs and workspace isolation.
+
+Local test command: `python -m unittest -v test_app.py`.

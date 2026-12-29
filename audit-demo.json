@@ -1,0 +1,6 @@
+[
+  {"source":"01-supply-contract.txt","pages":["Contract ID: CT-204\nSeller: Meridian Components Ltd\nBuyer: Aster Studio Ltd\nContract Date: 2026-03-01\nContract Value: 1200 USD\nDue Date: 2026-03-31"]},
+  {"source":"02-approved-invoice.txt","pages":["Invoice ID: INV-804\nContract ID: CT-204\nSeller: Meridian Components Ltd\nBuyer: Aster Studio Ltd\nInvoice Date: 2026-03-10\nDue Date: 2026-03-31\nTotal: 1200 USD\nContract Value: 1200 USD\nLine 1: Controllers; Qty: 4; Unit price: 250 USD; Line total: 1000 USD\nLine 2: Cable kits; Qty: 2; Unit price: 100 USD; Line total: 200 USD"]},
+  {"source":"03-conflicting-invoice.txt","pages":["Invoice ID: INV-804\nContract ID: CT-204\nSeller: Meridian Components Ltd\nBuyer: Aster Studio Ltd\nInvoice Date: 2026-03-10\nDue Date: 2026-03-31\nTotal: 1450 USD\nContract Value: 1250 USD\nLine 1: Controllers; Qty: 4; Unit price: 250 USD; Line total: 1250 USD\nLine 2: Cable kits; Qty: 2; Unit price: 100 USD; Line total: 200 USD"]},
+  {"source":"04-نمونه-فاکتور.txt","pages":["شماره فاکتور: FA-۹۰۱\nشماره قرارداد: CT-۹۰\nفروشنده: شرکت نمونه آفتاب\nخریدار: کارگاه نمونه باران\nتاریخ صدور: ۱۴۰۵/۰۵/۱۰\nسررسید: ۱۴۰۵/۰۵/۲۵\nجمع کل: ۲٬۰۰۰٬۰۰۰ تومان\nردیف ۱: قطعه نمونه; تعداد: ۲; قیمت واحد: ۱٬۰۰۰٬۰۰۰ تومان; جمع ردیف: ۲٬۰۰۰٬۰۰۰ تومان"]}
+]

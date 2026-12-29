@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
+from audit import audit
 from engine import (EvidenceIndex, MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES,
                     MAX_TOTAL_CHARS, parse_document, segment_pages)
 
@@ -91,6 +92,23 @@ def health():
 @app.post('/api/demo')
 def demo():
     return build(demo_chunks(), sample=True)
+
+
+@app.post('/api/audit-demo')
+def audit_demo():
+    chunks=[]
+    for doc in json.loads((ROOT / 'audit-demo.json').read_text(encoding='utf-8')):
+        chunks.extend(segment_pages(doc['source'],doc['pages']))
+    return build(chunks,sample=True)
+
+
+class AuditRequest(BaseModel):
+    workspace_id: str = Field(min_length=10,max_length=80)
+
+
+@app.post('/api/audit')
+def audit_workspace(body: AuditRequest):
+    return audit(lookup(body.workspace_id).chunks)
 
 
 @app.post('/api/workspaces')
